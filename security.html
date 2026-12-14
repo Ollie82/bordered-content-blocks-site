@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wingseed security policy for its Atlassian Cloud apps: architecture, access control, secure development, vulnerability management and incident response.">
+<title>Wingseed — Security Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+         max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #172b4d; }
+  h1 { font-size: 32px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 36px; }
+  .sub { color: #6b778c; margin-bottom: 32px; }
+  code { background: #f4f5f7; padding: 1px 4px; border-radius: 3px; }
+  ul, ol { padding-left: 22px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #dfe1e6; color: #6b778c; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Wingseed Security Policy</h1>
+<p class="sub">
+Applies to Wingseed Atlassian Marketplace apps: Bordered Content Blocks, Task Progress, Page Pulse for Confluence, Page Pulse Quiz for Confluence.<br>
+Last updated: 11 December 2026
+</p>
+
+<h2>1. Scope and contact</h2>
+<p>Wingseed is an independent Atlassian Marketplace partner (Partner ID 838227104). This policy describes how we protect the security of the apps listed above. Security questions and vulnerability reports go to <a href="mailto:35005066@qq.com">35005066@qq.com</a>; the mailbox is monitored and acknowledged within two business days.</p>
+
+<h2>2. Architecture and data handling</h2>
+<ul>
+  <li><strong>Built on Atlassian Forge.</strong> All app logic runs on Atlassian's serverless platform. We operate no backend servers, no databases and no network ingress.</li>
+  <li><strong>No external egress.</strong> Apps send data only to Atlassian's own product APIs; no customer data is transmitted to third parties.</li>
+  <li><strong>No Forge Remote, no REST endpoints.</strong> The apps use no remote backend and expose no custom APIs.</li>
+  <li><strong>Least privilege.</strong> Permissions are limited to what each app needs: <code>read:page:confluence</code>, <code>read:confluence-content.summary</code>, <code>search:confluence</code>, <code>read:confluence-user</code> and, only for apps that persist user responses, <code>storage:app</code>.</li>
+  <li><strong>Responses storage.</strong> Where an app stores data (Page Pulse, Page Pulse Quiz), it is held only in Atlassian Forge hosted storage, keyed by page ID and Atlassian account ID. Encryption at rest and data residency are provided by the Atlassian platform.</li>
+  <li><strong>User context.</strong> Product API calls use <code>asUser()</code>, so every request runs with the calling user's existing permissions. The apps do not use <code>asApp()</code> for user-initiated actions.</li>
+</ul>
+
+<h2>3. Access control</h2>
+<ul>
+  <li>The vendor account, source repositories and deployment pipeline are protected by multi-factor authentication.</li>
+  <li>Deployment rights are held by the vendor maintainer only.</li>
+  <li>Any future application secret is stored as a Forge environment variable; no credentials are committed to source control.</li>
+</ul>
+
+<h2>4. Secure development</h2>
+<ul>
+  <li>User input is validated, trimmed and length-bounded; output is rendered through platform UI components or plain text, never as raw HTML.</li>
+  <li>Dependencies are limited to Atlassian first-party Forge packages plus build tooling. Automated dependency scanning (SCA) runs on each release, and versions are upgraded where a fix is available.</li>
+  <li>Changes are tested on a dedicated development site before release; releases are versioned and documented in a changelog.</li>
+</ul>
+
+<h2>5. Vulnerability management</h2>
+<ul>
+  <li>Dependency and code vulnerabilities are reviewed when reported by automated scanning, Atlassian's Marketplace security team, or external researchers.</li>
+  <li>Findings affecting a released version are fixed and redeployed as a priority. Customers are informed through release notes and, where security-relevant, by direct notification.</li>
+  <li>Reports are acknowledged within two business days and tracked to closure.</li>
+</ul>
+
+<h2>6. Incident response</h2>
+<ol>
+  <li><strong>Detect.</strong> Incidents may arrive through the security mailbox, Atlassian's Marketplace security programme, or during development.</li>
+  <li><strong>Triage.</strong> The report is reproduced and classified (app defect, dependency issue, or platform issue) within two business days.</li>
+  <li><strong>Contain and fix.</strong> App issues are fixed and deployed as soon as practicable; platform issues are raised with Atlassian.</li>
+  <li><strong>Notify.</strong> If customer data or app integrity is affected, affected customers and Atlassian are notified through the Marketplace vulnerability notification channel, following Atlassian's incident communication templates.</li>
+  <li><strong>Review.</strong> Each incident closes with a short written review of cause, fix and follow-up actions.</li>
+</ol>
+
+<h2>7. Compliance and privacy</h2>
+<p>Privacy practices are described in each app's privacy policy. The apps collect no personal data beyond what is needed to render their functionality, and no data is sold or shared with third parties. The apps do not request Atlassian personal access tokens, passwords or shared secrets.</p>
+
+<h2>8. Contact</h2>
+<p>Security and support: <a href="mailto:35005066@qq.com">35005066@qq.com</a><br>
+Partner: Wingseed (Atlassian Marketplace Partner ID 838227104)<br>
+App documentation: <a href="https://ollie82.github.io/bordered-content-blocks-site/">https://ollie82.github.io/bordered-content-blocks-site/</a></p>
+
+<footer>Wingseed · Atlassian Marketplace Partner ID 838227104 · Last updated 11 December 2026</footer>
+
+</body>
+</html>
