@@ -3,43 +3,110 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Bordered Content Blocks for Confluence — free callouts, cards, metadata, steps and panel migration." />
-  <title>Bordered Content Blocks</title>
+  <meta name="description" content="Wingseed builds free, lightweight apps for Confluence Cloud. All apps run on Atlassian Forge." />
+  <title>Wingseed — Free apps for Confluence Cloud</title>
+  <link rel="icon" href="assets/wingseed-32.png" />
   <style>
-    :root { color-scheme: light; --ink:#172b4d; --muted:#44546f; --line:#dfe1e6; --blue:#0c66e4; --bg:#f7f8fa; }
+    :root { color-scheme: light; --ink:#172b4d; --muted:#44546f; --line:#dfe1e6; --blue:#0c66e4; --green:#1f6f4a; --bg:#f7f8fa; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main { max-width: 860px; margin:0 auto; padding:56px 28px 72px; }
-    .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-    h1 { font-size:42px; line-height:1.1; letter-spacing:-.03em; margin:14px 0 10px; }
-    h2 { font-size:22px; margin:34px 0 8px; }
+    main { max-width: 920px; margin:0 auto; padding:56px 28px 72px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand img { width:56px; height:56px; border-radius:12px; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size:42px; line-height:1.1; letter-spacing:-.03em; margin:0; }
+    h2 { font-size:22px; margin:40px 0 4px; }
+    h3 { font-size:18px; margin:0 0 4px; }
     p { color:var(--muted); }
-    .lead { font-size:19px; max-width:700px; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; margin:20px 0; }
-    .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .lead { font-size:19px; max-width:720px; margin-top:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; }
+    .card p { margin:4px 0 14px; flex:1; }
+    .status { display:inline-block; font-size:12px; font-weight:700; border-radius:4px; padding:1px 7px; margin-bottom:8px; }
+    .status.live { background:#dcfff1; color:#216e4e; }
+    .status.review { background:#fff7d6; color:#7f5f01; }
+    .links { display:flex; flex-wrap:wrap; gap:8px; font-size:14px; }
+    .links a { color:var(--blue); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .links a + a::before { content:"·"; color:#8590a2; margin-right:8px; }
+    .policy { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
     a.button { display:inline-block; padding:9px 14px; border:1px solid var(--line); border-radius:6px; color:var(--ink); text-decoration:none; background:#fff; }
-    a.button.primary { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700; }
     footer { border-top:1px solid var(--line); margin-top:46px; padding-top:16px; font-size:13px; color:#626f86; }
-    code { background:#f1f2f4; padding:2px 5px; border-radius:4px; }
+    footer a { color:var(--blue); }
   </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">Free · Confluence Cloud</div>
-  <h1>Bordered Content Blocks</h1>
-  <p class="lead">Consistent callouts, cards, metadata and steps — plus a one-click path from existing native panels.</p>
-  <div class="card">
-    <h2>What it does</h2>
-    <p>Replace inconsistent native panels with one tone system. Keep Confluence's native rich-text body for lists, tables and mentions, or use the live edit panel when the frame must stay visible while typing.</p>
-    <p>Panel Migrator scans a page, lists native panels, and converts them while keeping the body and creating a normal page version.</p>
+  <div class="brand">
+    <img src="assets/wingseed-144.png" alt="Wingseed logo" />
+    <div>
+      <div class="eyebrow">Atlassian Marketplace Partner</div>
+      <h1>Wingseed</h1>
+    </div>
   </div>
-  <div class="links">
-    <a class="button primary" href="docs.html">Quick help</a>
-    <a class="button" href="privacy.html">Privacy policy</a>
+  <p class="lead">Free, lightweight apps for Confluence Cloud. Every app runs on Atlassian Forge, uses no external servers, and sends no data outside Atlassian.</p>
+
+  <h2>Apps</h2>
+  <div class="grid">
+    <section class="card">
+      <span class="status live">Available</span>
+      <h3>Bordered Content Blocks</h3>
+      <p>Consistent callouts, cards, metadata and steps, plus a one-click migrator for existing native panels.</p>
+      <div class="links">
+        <a href="https://marketplace.atlassian.com/apps/2878167638/bordered-content-blocks">Marketplace</a>
+        <a href="bordered-content-blocks/">Overview</a>
+        <a href="docs.html">Docs</a>
+        <a href="support.html#bordered-content-blocks">Support</a>
+        <a href="privacy.html#bordered-content-blocks">Privacy</a>
+      </div>
+    </section>
+    <section class="card">
+      <span class="status live">Available</span>
+      <h3>Task Progress</h3>
+      <p>See how done a page is at a glance: one page, one section, or a whole set of pages, based on native Confluence task lists.</p>
+      <div class="links">
+        <a href="https://marketplace.atlassian.com/apps/2551693454/task-progress">Marketplace</a>
+        <a href="support.html#task-progress">Support</a>
+        <a href="privacy.html#task-progress">Privacy</a>
+      </div>
+    </section>
+    <section class="card">
+      <span class="status review">In Marketplace review</span>
+      <h3>Page Pulse for Confluence</h3>
+      <p>Polls, ratings and RSVPs inside a Confluence page, with results in the macro and a response count in the page byline.</p>
+      <div class="links">
+        <a href="page-pulse/">Overview</a>
+        <a href="page-pulse/docs.html">Docs</a>
+        <a href="page-pulse/support.html">Support</a>
+        <a href="page-pulse/privacy.html">Privacy</a>
+      </div>
+    </section>
+    <section class="card">
+      <span class="status review">In Marketplace review</span>
+      <h3>Page Pulse Quiz for Confluence</h3>
+      <p>Knowledge checks on a Confluence page: readers answer, the app scores, and page viewers see participation and answer review.</p>
+      <div class="links">
+        <a href="page-pulse-quiz/">Overview</a>
+        <a href="page-pulse-quiz/docs.html">Docs</a>
+        <a href="page-pulse-quiz/support.html">Support</a>
+        <a href="page-pulse-quiz/privacy.html">Privacy</a>
+      </div>
+    </section>
+  </div>
+
+  <h2>Support and policies</h2>
+  <p>All Wingseed apps are free. Support requests are answered within two business days (Monday to Friday, 9:00–18:00 UTC+8).</p>
+  <div class="policy">
     <a class="button" href="support.html">Support</a>
+    <a class="button" href="privacy.html">Privacy policy</a>
+    <a class="button" href="security.html">Security policy</a>
     <a class="button" href="https://www.atlassian.com/licensing/marketplace/end-user-agreement-v1">End User Agreement</a>
   </div>
-  <footer>Bordered Content Blocks 1.0 · Published by Ollie Guan · <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></footer>
+
+  <footer>
+    Wingseed · Atlassian Marketplace Partner ID 838227104 · Published by Ollie Guan, independent developer, Shanghai, China<br />
+    Support: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a> · Security: <a href="mailto:security@wingseed.dpdns.org">security@wingseed.dpdns.org</a>
+  </footer>
 </main>
 </body>
 </html>
