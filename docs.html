@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Quick help for Bordered Content Blocks 1.0 for Confluence." />
+  <meta name="description" content="Quick help for Bordered Content Blocks for Confluence Cloud: Bordered content, timeline, rich-text panel and Panel Migrator." />
   <title>Quick help — Bordered Content Blocks</title>
   <style>
     :root { --ink:#172b4d; --muted:#44546f; --line:#dfe1e6; --blue:#0c66e4; --bg:#f7f8fa; }
@@ -21,35 +21,53 @@
 </head>
 <body>
 <main>
-  <div class="meta">Bordered Content Blocks 1.0 · Help</div>
+  <div class="meta">Bordered Content Blocks 2.5 · Help · updated 16 December 2026</div>
   <h1>Quick help</h1>
-  <p>Free content blocks for Confluence Cloud: panels, cards, metadata, steps and a page-level Panel Migrator.</p>
+  <p>Free content blocks for Confluence Cloud: one <strong>Bordered content</strong> entry for six block types, a rich-text panel, and a page-level Panel Migrator.</p>
 
   <div class="card">
-    <h2>Your first panel</h2>
+    <h2>Your first block</h2>
     <ol>
-      <li>In a page, type <code>/Bordered</code> and choose <strong>Bordered panel (live edit)</strong> if the frame must stay visible while typing, or <strong>Bordered panel</strong> for Confluence's native rich-text body.</li>
-      <li>Open the macro pencil, choose a tone and add a title/icon.</li>
-      <li>Save the macro, then update the page.</li>
+      <li>In a page, type <code>/Bordered</code> and choose <strong>Bordered content</strong>.</li>
+      <li>Pick a type: panel, card, navigation, facts, steps or timeline. The settings show only that type's fields.</li>
+      <li>Choose a tone, fill in the fields, save the macro, then publish the page.</li>
     </ol>
-    <p><strong>Live docs:</strong> the native-body panel hides its frame while Confluence edits the body. Leave the body editor to see it again; use the live edit panel when the frame must stay visible.</p>
+    <p>The panel type is edited in place and keeps its frame while you type.</p>
   </div>
 
-  <h2>Other blocks</h2>
+  <h2>Block types</h2>
   <ul>
-    <li><strong>Bordered card:</strong> icon, title, short description and one link; max width 460px.</li>
-    <li><strong>Bordered metadata:</strong> owner, status, target date and other scannable facts.</li>
-    <li><strong>Bordered steps:</strong> rollout plans, runbooks and onboarding sequences.</li>
+    <li><strong>Panel:</strong> a framed callout with a title, icon and tone.</li>
+    <li><strong>Card:</strong> icon, title, short description and one link.</li>
+    <li><strong>Navigation:</strong> a list of quick links.</li>
+    <li><strong>Facts:</strong> owner, status, target date and other scannable facts. Page facts can read the page owner and last update from Confluence.</li>
+    <li><strong>Steps:</strong> rollout plans, runbooks and onboarding sequences.</li>
+    <li><strong>Timeline:</strong> up to 20 dated milestones with a title, description and status.</li>
   </ul>
+
+  <h2>Timeline status</h2>
+  <ul>
+    <li>Dates written as <code>2027-01-15</code>, <code>2027-01</code> or <code>2027</code> get a status from today's date: <strong>Past</strong>, <strong>Current</strong> or <strong>Planned</strong>. Text such as <code>Q2 2027</code> is shown as written.</li>
+    <li>A passed date shows <strong>Past</strong>, not Done. Only you can mark a milestone <strong>Done</strong>, <strong>Current</strong>, <strong>Planned</strong> or <strong>At risk</strong>.</li>
+    <li>Milestones can keep the entered order or be sorted by date; a Today line separates past and future milestones.</li>
+    <li>PDF and Word exports list each milestone with its date and the status you set. Statuses worked out from today's date are not exported, so an export never depends on the server's time zone.</li>
+  </ul>
+
+  <h2>Rich-text panel</h2>
+  <p>Choose <strong>Bordered panel (rich text)</strong> when you need native tables, images and @mentions inside the panel. Confluence may hide the frame while you edit the native body, including on live docs; leave the body editor to see it again.</p>
 
   <h2>Migrate existing panels</h2>
   <p>Open <strong>Apps → Panel migrator</strong>, paste a page URL or ID, scan (read-only), review the native panels, then convert. Empty panels are skipped; conversion creates a page version and <strong>View page history</strong> lets you roll back.</p>
 
+  <h2>Older entries</h2>
+  <p>Pages that use the earlier separate macros (Bordered card, metadata, steps, navigation and live edit panel) keep working and export correctly. Use <strong>Bordered content</strong> for new content.</p>
+
   <h2>Known limits</h2>
   <ul>
-    <li>Bordered synced callout is not included in 1.0.</li>
-    <li>The native-body panel does not add a native-style full-width control; use live edit or a full-width layout when full width is required.</li>
+    <li>A synced callout (one source, many pages) is not included.</li>
+    <li>The rich-text panel does not add a native-style full-width control; use a full-width page layout when full width is required.</li>
     <li>PDF/Word exports approximate the panel border with a table.</li>
+    <li>Page facts on a page that has never been published say they appear after publishing.</li>
   </ul>
 
   <footer><a href="bordered-content-blocks/">Bordered Content Blocks</a> · <a href="index.html">Wingseed</a> · <a href="privacy.html#bordered-content-blocks">Privacy</a> · <a href="support.html#bordered-content-blocks">Support</a></footer>
