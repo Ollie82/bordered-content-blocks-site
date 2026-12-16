@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Progress — support</title>
+  <meta name="description" content="How to get help with Task Progress for Confluence Cloud: contact, what to include, known issues and common questions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1f6f4a"/><path d="M7 11l2.5 2.5L14 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="18" width="18" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="7" y="18" width="11" height="5" rx="2.5" fill="#f2b705"/></svg></span>
+      Task Progress
+    </a>
+    <nav aria-label="Site">
+      <a href="docs.html">Docs</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Support</h1>
+    <p class="lead">Task Progress is a free app. Email us and we aim to reply within 48 hours, Monday to Friday, 9:00–18:00 China Standard Time (UTC+8). Security issues and wrong counts are handled first.</p>
+
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
+
+    <h2>What to include</h2>
+    <ul>
+      <li>Confluence site URL and page ID</li>
+      <li>The macro view (overall, by section, or pages with a label) and the app version from <em>Manage apps</em></li>
+      <li>What you expected to see and what you saw, for example “2 of 3, In progress” vs “1 of 3, At risk”</li>
+      <li>Your time zone, if the issue involves due dates</li>
+      <li>A screenshot without sensitive content</li>
+    </ul>
+
+    <h2>Known issues and recent fixes</h2>
+    <ul>
+      <li><strong>Fixed in 2.2.0:</strong> 1 of 3 done showed “At risk” with nothing late. Labels now come from facts.</li>
+      <li><strong>Fixed in 2.2.0:</strong> a task due today counted as overdue from 08:00 in UTC+8.</li>
+      <li><strong>Added in 2.2.0:</strong> a Refresh button and “Checked at” time, so a tick shows without reloading the page.</li>
+      <li><strong>Open:</strong> on live docs a tick can take up to about a minute to appear, because Confluence saves live docs on its own schedule.</li>
+    </ul>
+    <p>Earlier changes are listed in the release notes on the Marketplace listing (Versions).</p>
+
+    <h2>Common questions</h2>
+    <h3>Which tasks are counted?</h3>
+    <p>Native Confluence tasks (action items) in the page body, including nested ones. Plain text checkboxes are not counted.</p>
+    <h3>Does the app change my pages?</h3>
+    <p>No. It only reads pages and stores nothing.</p>
+    <h3>Why do two people see a different overdue count?</h3>
+    <p>Overdue is judged by each viewer's local day. Around midnight, people in different time zones can briefly disagree.</p>
+
+    <h2>Feature requests</h2>
+    <p>Describe the page and the decision you need to make, for example “our release checklist has one heading per team and we need to see which team is behind”.</p>
+
+    <h2>Security reports</h2>
+    <p>Email <a href="mailto:security@wingseed.dpdns.org">security@wingseed.dpdns.org</a> and do not post exploit details publicly. See the <a href="../security.html">security policy</a>.</p>
+
+    <div class="links">
+      <a class="button" href="docs.html">Read the docs</a>
+      <a class="button secondary" href="privacy.html">Privacy policy</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Task Progress is a free Wingseed app published by Ollie Guan, an independent developer. <a href="../index.html">All Wingseed apps</a></p>
+    <p>Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
+  </footer>
+</body>
+</html>
