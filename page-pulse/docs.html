@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Pulse — quick start and documentation</title>
-  <meta name="description" content="How to insert and configure Page Pulse polls, ratings and RSVPs in Confluence, plus results, CSV, permissions and known limitations.">
+  <title>Pulse Poll for Confluence — quick start and documentation</title>
+  <meta name="description" content="How to insert and configure Page Pulse polls, ratings and RSVPs and Pulse Poll Quiz knowledge checks in Confluence, plus results, CSV, permissions and known limitations.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,9 +22,9 @@
 
   <main>
     <h1>Quick start</h1>
-    <p class="lead">Page Pulse is one macro with three modes. Everything is configured from the macro dialog; there is no separate admin setup.</p>
+    <p class="lead">Pulse Poll for Confluence adds two macros: <strong>Page Pulse</strong> for polls, ratings and RSVPs, and <strong>Pulse Poll Quiz</strong> for short knowledge checks. Everything is configured from the macro dialog; there is no separate admin setup.</p>
 
-    <h2>Insert a pulse</h2>
+    <h2>Insert a Page Pulse macro</h2>
     <ol>
       <li>Open a Confluence page in edit mode.</li>
       <li>Type <code>/Page Pulse</code> and choose the macro.</li>
@@ -53,16 +53,49 @@
     <h2>Change or remove a response</h2>
     <p>One response is allowed per person per pulse. A person can change their choice or remove their response from the macro at any time. Removing a response decrements the totals immediately.</p>
 
-    <h2>Download CSV</h2>
+    <h2>Download CSV (pulses)</h2>
     <p>When results are visible to you, choose <strong>Download CSV</strong> to get the question, options, counts and response timestamps. The file is named after the page ID, for example <code>page-pulse-8716289.csv</code>.</p>
 
-    <h2>Byline count</h2>
-    <p>Page Pulse adds an item to the page byline showing the total number of responses collected on that page across all pulses. The count refreshes when the page is reloaded.</p>
+    <h2>Byline counts</h2>
+    <p>The app adds two items to the page byline:</p>
+    <ul>
+      <li><strong>Page Pulse</strong> — the total number of responses collected on that page across all pulses (for example “4 responses”).</li>
+      <li><strong>Pulse Poll Quiz</strong> — participants and passes on that page (for example “12 participants · 9 passed”).</li>
+    </ul>
+    <p>Both counts refresh when the page is reloaded.</p>
+
+    <h2>Pulse Poll Quiz</h2>
+    <p>Pulse Poll Quiz turns a page into a short knowledge check: readers answer a few questions on the page, get an instant score with the pass mark, and see explanations for the correct answers.</p>
+
+    <h3>Insert a quiz</h3>
+    <ol>
+      <li>Open a Confluence page in edit mode.</li>
+      <li>Type <code>/Pulse Poll Quiz</code> and choose the macro.</li>
+      <li>Enter a quiz title.</li>
+      <li>Add <strong>3 to 10 questions</strong>, one per line, in this format: <code>Question | Option A | *Correct option | Option C</code>. Mark exactly one correct option with <strong>*</strong>; add 2 to 4 options per question. Add an optional explanation after <strong>~</strong>, for example <code>Which planet is red? | *Mars | Venus | ~Mars is the red planet.</code></li>
+      <li>Set the pass mark, and whether people can try again, see correct answers after submitting, or hide participant names from the CSV.</li>
+      <li>Save the macro, then publish the page. Answers are disabled while the page is being edited or still a draft.</li>
+    </ol>
+
+    <h3>What readers see</h3>
+    <ul>
+      <li>All questions with radio options. Every question must be answered before submitting.</li>
+      <li>After submitting: <strong>Your result</strong> with the score (for example 3 / 3), percentage and <strong>Passed</strong> or <strong>Not passed yet</strong>.</li>
+      <li>When “Show correct answers” is on: the correct option and explanation for each question.</li>
+      <li>Participant statistics on the page: participants, pass rate and average score.</li>
+      <li><strong>Try again</strong> when the owner allowed retries; a retry replaces the participant's previous result, so one latest result per participant is counted.</li>
+    </ul>
+
+    <h3>Quiz CSV</h3>
+    <p>Choose <strong>Download CSV</strong> in the quiz macro to get one row per participant: <code>Participant</code>, <code>Score</code>, <code>Total</code>, <code>Percent</code>, <code>Passed</code>, <code>Submitted at</code>. The file is named after the page ID, for example <code>pulse-poll-quiz-8716289.csv</code>. Participant display names are read from Confluence when the CSV is generated; if “Hide participant names from CSV” is on, the Participant column says <code>Hidden</code>.</p>
+
+    <h3>Changing a quiz</h3>
+    <p>The quiz result set is tied to the quiz content (title, questions, options and correct options). Editing the quiz content starts a new result set; earlier results stay with the previous version. Changing only the pass mark or the display options relabels the same results.</p>
 
     <h2>Permissions and data</h2>
     <ul>
-      <li>Responses follow the page's Confluence permissions. A person who cannot read the page cannot respond.</li>
-      <li>The app stores the Atlassian account ID, the selected choice and a timestamp in Forge KVS. Display names are read from Confluence at view time and are not stored.</li>
+      <li>Responses and quiz submissions follow the page's Confluence permissions. A person who cannot read the page cannot respond or submit answers, and CSV export requires read access to the page.</li>
+      <li>The app stores the Atlassian account ID, the selected choice (for pulses) or the selected answer per question, score, percentage, pass state, attempt count and a timestamp in Forge KVS. Display names are read from Confluence at view or export time and are not stored.</li>
       <li>The app does not send data to an external server, use runtime AI, or collect analytics or advertising identifiers.</li>
     </ul>
 
@@ -74,6 +107,8 @@
       <li>RSVP capacity is checked before the write, not in a transaction; two simultaneous “Going” responses can overshoot by one. The macro then shows “Over capacity by N”.</li>
       <li>There is no “delete all results” action; responses are removed per person.</li>
       <li>Voting works on pages and on live docs (verified 16 December 2026). Blog posts are not verified.</li>
+      <li>Quizzes keep one latest result per participant. Retries overwrite the previous result; there is no history of earlier attempts.</li>
+      <li>There is no partial credit: a question counts as correct only when the selected option is the marked correct option.</li>
     </ul>
 
     <h2>Troubleshooting</h2>
@@ -86,6 +121,9 @@
     <h3>The byline count looks stale</h3>
     <p>The byline refreshes with the page. Reload after new responses to see the latest total.</p>
 
+    <h3>I cannot submit quiz answers</h3>
+    <p>Check that the page is published (not in edit mode or a draft), that you are signed in, and that you can read the page. Every question must be answered before submitting. If the quiz allows one attempt only, a later submission is declined.</p>
+
     <div class="links">
       <a class="button" href="support.html">Contact support</a>
       <a class="button secondary" href="privacy.html">Privacy policy</a>
@@ -93,7 +131,7 @@
   </main>
 
   <footer>
-    <p>Page Pulse is published by Ollie Guan, an independent developer.</p>
+    <p>Pulse Poll for Confluence is published by Ollie Guan, an independent developer.</p>
     <p>Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
   </footer>
 </body>

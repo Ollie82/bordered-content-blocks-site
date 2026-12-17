@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Pulse — privacy policy</title>
-  <meta name="description" content="How Page Pulse for Confluence Cloud processes response records, page metadata and support messages.">
+  <title>Pulse Poll for Confluence — privacy policy</title>
+  <meta name="description" content="How Pulse Poll for Confluence Cloud processes poll responses, quiz attempts, scores, page metadata and support messages.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,25 +22,31 @@
 
   <main>
     <h1>Privacy policy</h1>
-    <p class="legal-meta">Last updated: 28 November 2026</p>
+    <p class="legal-meta">Last updated: 17 December 2026</p>
 
     <h2>Who we are</h2>
-    <p>Page Pulse is a free Confluence Cloud app published by <strong>Ollie Guan, an independent developer</strong>. Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a>.</p>
+    <p>Pulse Poll for Confluence is a free Confluence Cloud app published by <strong>Ollie Guan, an independent developer</strong>. Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a>.</p>
 
     <h2>What the app does</h2>
-    <p>Page Pulse adds a macro for polls, ratings and RSVPs to Confluence pages. People respond on the page; the app counts responses and shows results in the macro and a response count in the page byline.</p>
+    <p>Pulse Poll for Confluence adds two macros to Confluence pages:</p>
+    <ul>
+      <li><strong>Page Pulse</strong> — polls, ratings and RSVPs. People respond on the page; the app counts responses and shows results in the macro and a response count in the page byline.</li>
+      <li><strong>Pulse Poll Quiz</strong> — short knowledge checks (3–10 questions). A reader answers the questions; the app scores the answers, shows the reader's score, pass mark and answer explanations, and shows participant statistics and a CSV export to people who can view the page. A second byline item shows how many people took the quiz and passed.</li>
+    </ul>
 
     <h2>Data the app processes</h2>
     <ul>
-      <li><strong>Response records.</strong> When a person votes or responds, the app stores their Atlassian account ID, the selected option or options, and a timestamp in Forge KVS, scoped to the app installation.</li>
-      <li><strong>Page metadata.</strong> The page ID and the pulse key (a hash of the question and options) are part of the storage key so responses stay with the right page and pulse.</li>
-      <li><strong>Display names.</strong> When results or a CSV include voter names, the app reads the display name from Confluence at that moment. Names and email addresses are <strong>not stored</strong> by the app.</li>
-      <li><strong>Configuration.</strong> Mode, question, options, close date, visibility and name-hiding settings are stored in the Confluence macro configuration, under the customer's control.</li>
+      <li><strong>Response records (Page Pulse).</strong> When a person votes or responds, the app stores their Atlassian account ID, the selected option or options, and a timestamp in Forge KVS, scoped to the app installation.</li>
+      <li><strong>Quiz attempt records (Pulse Poll Quiz).</strong> When a person submits a quiz, the app stores their Atlassian account ID, the selected option ID for each question, the score, total and percentage, pass state, attempt count and a timestamp in Forge KVS, scoped to the app installation. A retry replaces that person's previous attempt record, so one latest result is kept per participant.</li>
+      <li><strong>Page and quiz metadata.</strong> The page ID, and for pulses the pulse key (a hash of the question and options) or for quizzes the quiz key (a hash of the quiz title, questions, options and correct answers), are part of the storage key so records stay with the right page and macro.</li>
+      <li><strong>Display names.</strong> When results or a CSV include participant names, the app reads the display name from Confluence at that moment. Names and email addresses are <strong>not stored</strong> by the app.</li>
+      <li><strong>Configuration.</strong> Pulse settings (mode, question, options, close date, visibility, capacity, name-hiding) and quiz settings (title, questions, options, correct answers, pass mark, retry, answer review, name-hiding) are stored in the Confluence macro configuration, under the customer's control.</li>
+      <li><strong>CSV exports.</strong> The export is generated on request in the macro and downloaded by the person requesting it; the app does not store the CSV file. Pulse CSVs contain the question, options, counts, and for a visible results view the voter's display name and choice. Quiz CSVs contain, per participant, the display name (or “Hidden” when names are hidden), score, total, percentage, pass state and submission time.</li>
     </ul>
 
     <p>The app does <strong>not</strong>:</p>
     <ul>
-      <li>send page, response or user data to an external server;</li>
+      <li>send page, response, quiz answer or user data to an external server;</li>
       <li>use runtime AI or LLM services;</li>
       <li>collect analytics, advertising identifiers or user profiles;</li>
       <li>read or store email addresses, page bodies or attachments.</li>
@@ -50,20 +56,21 @@
     <ul>
       <li>To record and count responses on the page where the pulse was inserted.</li>
       <li>To show results, voter names (when enabled) and a CSV export.</li>
-      <li>To enforce one response per person and allow a person to change or remove their own response.</li>
+      <li>To score quiz answers, show the reader's result, pass state and answer explanations, and to show participant statistics (participants, pass rate, average).</li>
+      <li>To enforce one response per person for polls and one latest result per participant for quizzes, and to allow a person to change or remove their own response or retry a quiz.</li>
       <li>To answer support requests you send us.</li>
     </ul>
 
     <h2>Legal basis and retention</h2>
-    <p>The app processes response data on the customer's instructions to provide the feature. The customer controls the page and the macro; removing a response or uninstalling the app controls retention. Forge KVS retains app data for 28 days after uninstall, after which it is deleted according to Atlassian's policy. Support emails are retained only as long as needed to resolve the request, unless a longer period is required by law.</p>
+    <p>The app processes response and quiz attempt data on the customer's instructions to provide the feature. The customer controls the page and the macro; removing a response, editing the quiz content, uninstalling the app or removing the page controls retention. Forge KVS retains app data for 28 days after uninstall, after which it is deleted according to Atlassian's policy. Support emails are retained only as long as needed to resolve the request, unless a longer period is required by law.</p>
 
     <h2>Sharing</h2>
     <p>The app does not sell data or share it with third parties. Atlassian hosts the Forge runtime and KVS under its own terms and privacy policy. No external processors are used for app data.</p>
 
     <h2>Security</h2>
     <ul>
-      <li>Access to a page and its results follows the user's Confluence permissions.</li>
-      <li>The app checks that the caller can read the page before accepting a response.</li>
+      <li>Access to a page and its results, quiz statistics and CSV follows the user's Confluence permissions.</li>
+      <li>The app checks that the caller can read the page before accepting a response or quiz submission, and before returning a CSV.</li>
       <li>Forge KVS is scoped per app installation and hosted by Atlassian.</li>
       <li>The app requests only the scopes listed in its Marketplace Privacy &amp; Security tab.</li>
     </ul>
@@ -71,7 +78,8 @@
     <h2>Your choices</h2>
     <ul>
       <li>Change or remove your own response from the macro.</li>
-      <li>Ask the page owner or the publisher to remove a response.</li>
+      <li>Retry a quiz (when the owner allowed retries) to replace your latest result.</li>
+      <li>Ask the page owner or the publisher to remove a response or quiz result.</li>
       <li>Uninstall the app to remove app storage, subject to Atlassian's 28-day retention window.</li>
     </ul>
 
@@ -88,7 +96,7 @@
   </main>
 
   <footer>
-    <p>Page Pulse is published by Ollie Guan, an independent developer.</p>
+    <p>Pulse Poll for Confluence is published by Ollie Guan, an independent developer.</p>
     <p>Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
   </footer>
 </body>

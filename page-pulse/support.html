@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Pulse — support</title>
-  <meta name="description" content="Support for Page Pulse for Confluence Cloud: contact, what to include, common questions and security reports.">
+  <title>Pulse Poll for Confluence — support</title>
+  <meta name="description" content="Support for Pulse Poll for Confluence Cloud (Page Pulse polls, ratings and RSVPs, and Pulse Poll Quiz): contact, what to include, common questions and security reports.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 
   <main>
     <h1>Support</h1>
-    <p class="lead">Page Pulse is a free app maintained on a best-effort basis. Security issues and data-loss risks are prioritized. There is no guaranteed response time.</p>
+    <p class="lead">Pulse Poll for Confluence (the Page Pulse and Pulse Poll Quiz macros) is a free app maintained on a best-effort basis. Security issues and data-loss risks are prioritized. There is no guaranteed response time.</p>
 
     <h2>Contact</h2>
     <p>Email: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
@@ -30,7 +30,7 @@
     <h2>What to include</h2>
     <ul>
       <li>Confluence site URL and page ID</li>
-      <li>Pulse mode (poll, rating or RSVP) and app version</li>
+      <li>Macro and mode (poll, rating, RSVP or quiz) and app version</li>
       <li>Steps to reproduce, expected and actual result</li>
       <li>Browser and version, light or dark mode</li>
       <li>Screenshot or short recording, without sensitive content</li>
@@ -56,6 +56,18 @@
     <h3>Why can't I vote on a page?</h3>
     <p>Your Confluence access controls whether you can read the page and respond. If the page is restricted, ask the page owner for access. If you can read the page but still cannot vote, reload and try again; if it persists, contact support with the page ID and the time of the attempt.</p>
 
+    <h3>How do I add a quiz?</h3>
+    <p>In edit mode type <code>/Pulse Poll Quiz</code> and choose the macro. Add 3–10 questions, one per line in the form <code>Question | Option A | *Correct option | Option C</code> (mark exactly one correct option with <strong>*</strong>), set a pass mark, save, then publish the page. See the <a href="docs.html">docs</a> for details.</p>
+
+    <h3>Can people retake a quiz?</h3>
+    <p>The quiz owner chooses. When “Allow people to try again” is on, readers see <strong>Try again</strong> after submitting; a retry replaces their previous result, so one latest result per participant is counted. When it is off, a participant can submit once.</p>
+
+    <h3>Where are quiz answers and scores stored?</h3>
+    <p>In Atlassian Forge hosted storage (KVS), inside your Atlassian site: Atlassian account ID, selected option per question, score, percentage, pass state, attempt count and timestamp. Display names are read from Confluence at view or export time and are not stored. The app does not send data to an external server.</p>
+
+    <h3>Why can't I submit quiz answers?</h3>
+    <p>Answers are disabled while the page is being edited or is still a draft; publish the page first. Every question must be answered before submitting, you must be signed in and able to read the page, and if the quiz allows one attempt only a second submission is declined.</p>
+
     <h2>Security reports</h2>
     <p>Use the private security contact on the Marketplace listing; do not post exploit details publicly. You can also email <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a> with “security” in the subject.</p>
 
@@ -69,7 +81,7 @@
   </main>
 
   <footer>
-    <p>Page Pulse is published by Ollie Guan, an independent developer.</p>
+    <p>Pulse Poll for Confluence is published by Ollie Guan, an independent developer.</p>
     <p>Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
   </footer>
 </body>

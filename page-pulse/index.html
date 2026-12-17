@@ -23,7 +23,7 @@
   <main>
     <section class="hero">
       <span class="eyebrow">Confluence Cloud · Free</span>
-      <h1>Polls, ratings and RSVPs, right on the page.</h1>
+      <h1>Polls, ratings, RSVPs and quizzes, right on the page.</h1>
       <p class="lead">Ask a question where the work already lives. Page Pulse keeps the question, the responses and the results inside Confluence — no form link, no chat poll, no spreadsheet to chase.</p>
     </section>
 
@@ -40,19 +40,23 @@
         <h3>RSVP</h3>
         <p>Going, Maybe or Can't go, with an optional capacity. When the event is full, new “Going” responses are declined.</p>
       </article>
+      <article class="card">
+        <h3>Quiz</h3>
+        <p>Short knowledge checks: 3–10 questions, a pass mark, instant scores with explanations, and a CSV of participant results.</p>
+      </article>
     </div>
 
     <h2>What stays in Confluence</h2>
-    <p>Every mode supports one response per person, a change or remove action, optional name hiding and a CSV download. A byline item shows the total number of responses collected on the page, so owners can see participation without opening the macro.</p>
+    <p>Every mode supports one response per person, a change or remove action, optional name hiding and a CSV download. A byline item shows the total number of responses collected on the page, and a second byline shows quiz participants and passes, so owners can see participation without opening the macro.</p>
 
     <div class="note">
-      <p><strong>Runs on Atlassian.</strong> Responses are stored in Forge KVS on your Atlassian site. The app does not call an external server, use runtime AI, or collect analytics or advertising identifiers.</p>
+      <p><strong>Runs on Atlassian.</strong> Responses and quiz attempts are stored in Forge KVS on your Atlassian site. The app does not call an external server, use runtime AI, or collect analytics or advertising identifiers.</p>
     </div>
 
     <h2>How it works</h2>
     <ol>
-      <li>Open a Confluence page and insert <code>/Page Pulse</code>.</li>
-      <li>Choose Poll, Rating or RSVP, write the question and set the options.</li>
+      <li>Open a Confluence page and insert <code>/Page Pulse</code> (or <code>/Pulse Poll Quiz</code> for a quiz).</li>
+      <li>Choose Poll, Rating or RSVP, write the question and set the options; for a quiz, add 3–10 questions and a pass mark.</li>
       <li>Save the macro, publish the page, and let people respond where they already are.</li>
     </ol>
 
