@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Privacy policy for Wingseed apps for Confluence Cloud: Bordered Content Blocks, Task Progress, Page Pulse and Page Pulse Quiz." />
+  <meta name="description" content="Privacy policy for Wingseed apps for Confluence Cloud: Bordered Content Blocks, Task Progress and Pulse Poll for Confluence." />
   <title>Privacy Policy — Wingseed</title>
   <link rel="icon" href="assets/wingseed-32.png" />
   <style>
@@ -28,8 +28,8 @@
 <main>
   <div class="meta"><a href="index.html">Wingseed</a> · Privacy Policy</div>
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: 15 December 2026</p>
-  <p class="notice">This policy applies to the free Wingseed apps for Confluence Cloud: Bordered Content Blocks, Task Progress, Page Pulse for Confluence and Page Pulse Quiz for Confluence. Wingseed is the Marketplace partner name of Ollie Guan, an independent developer.</p>
+  <p class="meta">Last updated: 17 December 2026</p>
+  <p class="notice">This policy applies to the free Wingseed apps for Confluence Cloud: Bordered Content Blocks, Task Progress and Pulse Poll for Confluence (which includes the Page Pulse and Pulse Poll Quiz macros). Wingseed is the Marketplace partner name of Ollie Guan, an independent developer.</p>
 
   <h2>Who we are</h2>
   <p>Publisher: Ollie Guan, independent developer, trading as Wingseed (Atlassian Marketplace Partner ID 838227104). Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a>. No postal address is published; please contact by email.</p>
@@ -67,19 +67,17 @@
   <section class="app" id="page-pulse">
     <h3>Pulse Poll for Confluence</h3>
     <ul>
-      <li><strong>Response records:</strong> the responder's Atlassian account ID, selected options and a timestamp, stored in Forge hosted storage scoped to the app installation and keyed by page ID.</li>
-      <li><strong>Display names</strong> are read from Confluence when results are shown and are not stored.</li>
+      <li><strong>Response records (Page Pulse):</strong> the responder's Atlassian account ID, selected options and a timestamp, stored in Forge hosted storage scoped to the app installation and keyed by page ID.</li>
+      <li><strong>Quiz attempt records (Pulse Poll Quiz):</strong> the participant's Atlassian account ID, selected option per question, score, total, percentage, pass state, attempt count and timestamp, stored in Forge hosted storage scoped to the app installation and keyed by page ID and quiz key. A retry replaces the participant's previous attempt record.</li>
+      <li><strong>CSV exports</strong> (responses and quiz scores) are generated on request in the macro and downloaded by the person requesting them; the app does not store the CSV file.</li>
+      <li><strong>Display names</strong> are read from Confluence when results or a CSV include them and are not stored.</li>
     </ul>
-    <p>Full details: <a href="page-pulse/privacy.html">Page Pulse privacy policy</a>.</p>
+    <p>Full details: <a href="page-pulse/privacy.html">Pulse Poll for Confluence privacy policy</a>.</p>
   </section>
 
   <section class="app" id="page-pulse-quiz">
-    <h3>Page Pulse Quiz for Confluence</h3>
-    <ul>
-      <li><strong>Attempt records:</strong> the participant's Atlassian account ID, selected options, score, pass state, attempt count and timestamp, stored in Forge hosted storage scoped to the app installation and keyed by page ID.</li>
-      <li><strong>Display names</strong> are read from Confluence when results are shown and are not stored.</li>
-    </ul>
-    <p>Full details: <a href="page-pulse-quiz/privacy.html">Page Pulse Quiz privacy policy</a>.</p>
+    <h3>Page Pulse Quiz</h3>
+    <p>The quiz macro formerly planned as a separate app is now part of Pulse Poll for Confluence (see above). Its data handling is described in the <a href="page-pulse/privacy.html">Pulse Poll for Confluence privacy policy</a>.</p>
   </section>
 
   <h2>Support communications</h2>

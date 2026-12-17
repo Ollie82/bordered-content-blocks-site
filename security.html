@@ -20,8 +20,8 @@
 
 <h1>Wingseed Security Policy</h1>
 <p class="sub">
-Applies to Wingseed Atlassian Marketplace apps: Bordered Content Blocks, Task Progress, Page Pulse for Confluence, Page Pulse Quiz for Confluence.<br>
-Last updated: 11 December 2026
+Applies to Wingseed Atlassian Marketplace apps: Bordered Content Blocks, Task Progress, Pulse Poll for Confluence (the Page Pulse and Pulse Poll Quiz macros).<br>
+Last updated: 17 December 2026
 </p>
 
 <h2>1. Scope and contact</h2>
@@ -33,7 +33,7 @@ Last updated: 11 December 2026
   <li><strong>No external egress.</strong> Apps send data only to Atlassian's own product APIs; no customer data is transmitted to third parties.</li>
   <li><strong>No Forge Remote, no REST endpoints.</strong> The apps use no remote backend and expose no custom APIs.</li>
   <li><strong>Least privilege.</strong> Permissions are limited to what each app needs: <code>read:page:confluence</code>, <code>read:confluence-content.summary</code>, <code>search:confluence</code>, <code>read:confluence-user</code> and, only for apps that persist user responses, <code>storage:app</code>.</li>
-  <li><strong>Responses storage.</strong> Where an app stores data (Page Pulse, Page Pulse Quiz), it is held only in Atlassian Forge hosted storage, keyed by page ID and Atlassian account ID. Encryption at rest and data residency are provided by the Atlassian platform.</li>
+  <li><strong>Responses storage.</strong> Where an app stores data (Pulse Poll for Confluence: poll responses and quiz attempts — selected answers, score, pass state, attempt count and timestamps), it is held only in Atlassian Forge hosted storage, keyed by page ID and Atlassian account ID. Encryption at rest and data residency are provided by the Atlassian platform.</li>
   <li><strong>User context.</strong> Product API calls use <code>asUser()</code>, so every request runs with the calling user's existing permissions. The apps do not use <code>asApp()</code> for user-initiated actions.</li>
 </ul>
 
@@ -75,7 +75,7 @@ Last updated: 11 December 2026
 Partner: Wingseed (Atlassian Marketplace Partner ID 838227104)<br>
 App documentation: <a href="https://ollie82.github.io/bordered-content-blocks-site/">https://ollie82.github.io/bordered-content-blocks-site/</a></p>
 
-<footer>Wingseed · Atlassian Marketplace Partner ID 838227104 · Last updated 11 December 2026</footer>
+<footer>Wingseed · Atlassian Marketplace Partner ID 838227104 · Last updated 17 December 2026</footer>
 
 </body>
 </html>
