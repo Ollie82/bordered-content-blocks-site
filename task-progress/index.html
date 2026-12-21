@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task Progress for Confluence Cloud</title>
-  <meta name="description" content="See how done a Confluence page is from its native task lists: a progress bar in the page, a badge under the title, per-section progress and a summary across pages.">
+  <meta name="description" content="See how done a Confluence page is from its native task lists: a progress bar in the page, a badge under the title, per-section and per-person progress, open task lists, CSV and completed recently.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,21 +24,33 @@
     <section class="hero">
       <span class="eyebrow">Confluence Cloud · Free</span>
       <h1>Know how done a page is at a glance.</h1>
-      <p class="lead">Task Progress reads the native task lists already on your Confluence pages and shows completion: in the page, under the title, per section and across pages. No new task system, no migration.</p>
+      <p class="lead">Task Progress reads the native task lists already on your Confluence pages and shows completion: in the page, under the title, per section, per person and across pages. Open what is left, export it, or see what was completed recently. No new task system, no migration.</p>
     </section>
 
     <div class="grid">
       <article class="card">
         <h3>In the page</h3>
-        <p>A progress bar with <em>done / total</em>, tasks left and a status label: Not started, In progress, Overdue or Done.</p>
+        <p>A progress bar with <em>done / total</em>, tasks left and a status label: Not started, In progress, Overdue or Done. Due dates and overdue work are flagged.</p>
       </article>
       <article class="card">
         <h3>By section</h3>
         <p>One row per H1 or H2 heading, so a release checklist shows which phase is behind.</p>
       </article>
       <article class="card">
+        <h3>By assignee</h3>
+        <p>One bar per person, from the @mention in each task, with unassigned work at the end. Tasks shared by several people can count for every @mention.</p>
+      </article>
+      <article class="card">
+        <h3>Open tasks, my tasks, CSV</h3>
+        <p>Expand a bar to see its open task list with due dates and owners. <strong>Only my tasks</strong> shows each reader their own tasks, and <strong>Export CSV</strong> copies the numbers and open tasks into a spreadsheet.</p>
+      </article>
+      <article class="card">
+        <h3>Completed recently</h3>
+        <p>Tasks completed in the last 7 or 30 days on the page, its child pages, the space or all spaces, with a chart by day and who completed them.</p>
+      </article>
+      <article class="card">
         <h3>Across pages</h3>
-        <p>A summary of pages in the current space, optionally filtered by label and freshness, least-finished first.</p>
+        <p>A summary by label, page status, freshness or page tree (child pages, all spaces), grouped by page or assignee. Least-finished first.</p>
       </article>
     </div>
 
