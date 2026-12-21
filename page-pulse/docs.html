@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pulse Poll for Confluence — quick start and documentation</title>
-  <meta name="description" content="How to insert and configure Page Pulse polls, ratings and RSVPs and Pulse Poll Quiz knowledge checks in Confluence, plus results, CSV, permissions and known limitations.">
+  <meta name="description" content="How to insert and configure Pulse Poll in Confluence: polls, ratings, RSVPs, idea boards, date polls, sign-up sheets, NPS, surveys and Pulse Poll Quiz, plus results, CSV, permissions and known limitations.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,14 +22,14 @@
 
   <main>
     <h1>Quick start</h1>
-    <p class="lead">Pulse Poll for Confluence adds two macros: <strong>Page Pulse</strong> for polls, ratings and RSVPs, and <strong>Pulse Poll Quiz</strong> for short knowledge checks. Everything is configured from the macro dialog; there is no separate admin setup.</p>
+    <p class="lead">Pulse Poll for Confluence adds two macros: <strong>Pulse Poll</strong> for polls, ratings, RSVPs, ideas, dates, sign-ups, NPS and surveys, and <strong>Pulse Poll Quiz</strong> for short knowledge checks. Everything is configured from the macro dialog; there is no separate admin setup.</p>
 
-    <h2>Insert a Page Pulse macro</h2>
+    <h2>Insert a Pulse Poll macro</h2>
     <ol>
       <li>Open a Confluence page in edit mode.</li>
-      <li>Type <code>/Page Pulse</code> and choose the macro.</li>
-      <li>Pick <strong>Poll</strong>, <strong>Rating</strong> or <strong>RSVP</strong>.</li>
-      <li>Write the question or prompt, fill in the options, and choose when results should be visible.</li>
+      <li>Type <code>/Pulse Poll</code> and choose the macro.</li>
+      <li>Pick a mode: <strong>Poll</strong>, <strong>Rating</strong>, <strong>RSVP</strong>, <strong>Ideas</strong>, <strong>Dates</strong>, <strong>Sign-up</strong>, <strong>NPS</strong> or <strong>Survey</strong>.</li>
+      <li>Write the question or prompt, fill in the options, and choose the settings for that mode.</li>
       <li>Save the macro, then publish the page.</li>
     </ol>
 
@@ -40,26 +40,45 @@
     <p>People choose one to five stars. The macro shows the average and the distribution across the five values. A rating has no options to configure.</p>
 
     <h2>RSVP</h2>
-    <p>People choose <strong>Going</strong>, <strong>Maybe</strong> or <strong>Can't go</strong>. Set an optional capacity to limit the number of “Going” responses; when the event is full, new “Going” responses are declined and the remaining choices stay available.</p>
+    <p>People choose <strong>Going</strong>, <strong>Maybe</strong> or <strong>Can't go</strong>. Set an optional capacity to limit the number of “Going” responses; when the event is full, new “Going” responses are declined and the remaining choices stay available. If more people end up going than the capacity, the results say <strong>Over capacity by N</strong>.</p>
+
+    <h2>Ideas</h2>
+    <p>People add ideas and vote for the ones they want; the list is sorted by votes. Add optional starter ideas and an optional <strong>Votes per person</strong> limit for dot voting (for example 3; 0 means unlimited). Authors and page editors can remove an idea. Ideas are never anonymous.</p>
+
+    <h2>Dates</h2>
+    <p>People answer <strong>Yes</strong>, <strong>If need be</strong> or <strong>No</strong> for each date or time. The slot with the most Yes (then If need be) is marked <strong>Best so far</strong>, and the results show a participant-by-slot grid. The CSV has one column per slot. Date polls are never anonymous.</p>
+
+    <h2>Sign-up</h2>
+    <p>Each slot has its own number of spots, written as <code>Tue 14:00 | 3</code>, or set with <strong>Spots per slot</strong> for all of them. Each person takes one spot and can move to another slot or leave; a full slot cannot be taken. Spots are held with a fail-if-exists write, so two people cannot take the same last spot. Renaming, reordering or adding slots keeps existing sign-ups in place. If you lower a slot's spots below the number of sign-ups, the results show how many are over capacity.</p>
+
+    <h2>NPS</h2>
+    <p>People score from 0 to 10. The macro shows the Net Promoter Score (share of 9–10 minus share of 0–6), promoters, passives, detractors and the average. NPS can be anonymous.</p>
+
+    <h2>Survey</h2>
+    <p>Put up to 10 questions in one macro. Each question is one choice, several choices, 1–5 stars or a text answer, and people can skip questions. Results are shown per question; text answers include the person's name unless names are hidden. The card shows the first 200 text answers per question and the CSV has all of them. Rewording, reordering or removing an option keeps earlier answers on the option they were given for.</p>
 
     <h2>Results and visibility</h2>
     <ul>
       <li><strong>Always</strong> — results are visible as soon as the page is published.</li>
       <li><strong>After a person votes</strong> — each person sees results after their own response.</li>
       <li><strong>After the pulse closes</strong> — results stay hidden until the close date.</li>
-      <li>Voter names can be hidden from results and CSV.</li>
+      <li>Voter names can be hidden from results and CSV. Voter lists show every name, with a short “Show all” list when there are many.</li>
+      <li><strong>Clear results</strong> is available to people who can edit the page: it asks for a second click, then deletes every response for that pulse, including anonymous votes, ideas and idea votes. Other pulses on the page are not touched.</li>
     </ul>
 
+    <h2>Anonymous votes</h2>
+    <p>Polls, ratings, NPS and surveys can be set to <strong>Anonymous votes</strong>. Each vote is stored as two unrelated records: a “has voted” marker for the account, and a ballot under a random id with the choice only. People can vote once; an anonymous vote cannot be changed or removed because nothing links it back to its voter. Once saved as anonymous, the setting cannot be switched off. The CSV for an anonymous pulse has counts only.</p>
+
     <h2>Change or remove a response</h2>
-    <p>One response is allowed per person per pulse. A person can change their choice or remove their response from the macro at any time. Removing a response decrements the totals immediately.</p>
+    <p>One response is allowed per person per pulse. For named responses, a person can change their choice or remove their response from the macro at any time. Removing a response decrements the totals immediately. Anonymous votes cannot be changed or removed.</p>
 
     <h2>Download CSV (pulses)</h2>
-    <p>When results are visible to you, choose <strong>Download CSV</strong> to get the question, options, counts and response timestamps. The file is named after the page ID, for example <code>page-pulse-8716289.csv</code>.</p>
+    <p>When results are visible to you, choose <strong>Download CSV</strong> to get the question, options, counts and participant details. The file is named after the page ID, for example <code>page-pulse-8716289.csv</code>. Cells that start with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are prefixed so spreadsheets do not run participant text as formulas.</p>
 
     <h2>Byline counts</h2>
     <p>The app adds two items to the page byline:</p>
     <ul>
-      <li><strong>Page Pulse</strong> — the total number of responses collected on that page across all pulses (for example “4 responses”).</li>
+      <li><strong>Pulse Poll</strong> — the total number of responses collected on that page across all pulses (for example “4 responses”).</li>
       <li><strong>Pulse Poll Quiz</strong> — participants and passes on that page (for example “12 participants · 9 passed”).</li>
     </ul>
     <p>Both counts refresh when the page is reloaded.</p>
@@ -95,7 +114,7 @@
     <h2>Permissions and data</h2>
     <ul>
       <li>Responses and quiz submissions follow the page's Confluence permissions. A person who cannot read the page cannot respond or submit answers, and CSV export requires read access to the page.</li>
-      <li>The app stores the Atlassian account ID, the selected choice (for pulses) or the selected answer per question, score, percentage, pass state, attempt count and a timestamp in Forge KVS. Display names are read from Confluence at view or export time and are not stored.</li>
+      <li>The app stores the Atlassian account ID, the selected choice or answers, score, percentage, pass state, attempt count and a timestamp in Forge KVS. For anonymous votes, the ballot is stored under a random id and is not linked to the account. Display names are read from Confluence at view or export time and are not stored.</li>
       <li>The app does not send data to an external server, use runtime AI, or collect analytics or advertising identifiers.</li>
     </ul>
 
@@ -103,9 +122,9 @@
     <ul>
       <li>Since 2.4, two pulses with the same question and options on one page keep separate results. A pulse configured before 2.4 keeps its existing results; clear and set the question again to give it its own result set.</li>
       <li>A close date is the end of that day in UTC, and the macro says so, for example “Closes Dec 31, 2026, 23:59 UTC”.</li>
-      <li>Up to 10 voter names are shown inline and included in the CSV; larger polls show counts and “+N more”.</li>
-      <li>RSVP capacity is checked before the write, not in a transaction; two simultaneous “Going” responses can overshoot by one. The macro then shows “Over capacity by N”.</li>
-      <li>There is no “delete all results” action; responses are removed per person.</li>
+      <li>RSVP capacity is checked before the write, not in a transaction; two simultaneous “Going” responses can overshoot by one. The macro then shows “Over capacity by N”. Sign-up spots use fail-if-exists writes and do not share a spot.</li>
+      <li>Anonymous votes cannot be changed or removed, and the setting cannot be switched off once saved. Ideas and date polls are never anonymous.</li>
+      <li>Survey cards show the first 200 text answers per question; the CSV contains all of them.</li>
       <li>Voting works on pages and on live docs (verified 16 December 2026). Blog posts are not verified.</li>
       <li>Quizzes keep one latest result per participant. Retries overwrite the previous result; there is no history of earlier attempts.</li>
       <li>There is no partial credit: a question counts as correct only when the selected option is the marked correct option.</li>
@@ -116,7 +135,7 @@
     <p>Reload the page. If it persists, check that the app is installed for the site and that you can read the page.</p>
 
     <h3>My vote did not appear</h3>
-    <p>Since 2.5 your own vote shows in the totals as soon as it is saved; other people's new votes appear after <strong>Refresh</strong>. If your vote still does not appear, reload the page and try again. If the page is restricted, ask the page owner for access. If the problem continues, contact support with the site URL, page ID and the time of the attempt.</p>
+    <p>Your own vote shows in the totals as soon as it is saved; other people's new votes appear after <strong>Refresh</strong>. If your vote still does not appear, reload the page and try again. If the page is restricted, ask the page owner for access. If the problem continues, contact support with the site URL, page ID and the time of the attempt.</p>
 
     <h3>The byline count looks stale</h3>
     <p>The byline refreshes with the page. Reload after new responses to see the latest total.</p>
