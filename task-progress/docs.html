@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task Progress — quick start and documentation</title>
-  <meta name="description" content="How to insert and configure the Task Progress macro, how status labels and overdue are calculated, the byline badge, permissions and known limitations.">
+  <meta name="description" content="How to insert and configure the Task Progress macro, how status labels and overdue are calculated, the byline badge, open task lists, CSV, completed recently, permissions and known limitations.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,10 +33,13 @@
 
     <h2>Views</h2>
     <ul>
-      <li><strong>Overall progress</strong> — all tasks on this page: a progress bar, <em>done of total</em>, tasks left and a status label.</li>
+      <li><strong>Overall progress</strong> — all tasks on this page: a progress bar, <em>done of total</em>, tasks left and a status label. <strong>Show open tasks</strong> lists what is left, with the due date and the assignee of each task (up to 50 per bar; the counts always include all tasks). Use <strong>Export CSV</strong> to copy the counts and open tasks into a spreadsheet.</li>
       <li><strong>Progress by section</strong> — one row per H1 or H2 heading. Tasks above the first heading appear as “Before the first heading”. Sections without tasks are hidden.</li>
-      <li><strong>Pages with a label</strong> — a summary of pages in the current space. Set an optional <strong>Label</strong>, a <strong>Page freshness</strong> filter (any time, last 30 or 90 days) and <strong>Pages to summarise</strong> (10, 15, 25 or 50; default 15). Pages with no tasks are hidden and the least-finished page comes first. When more pages match than the limit, the macro says “Showing the first N of M”.</li>
+      <li><strong>Progress by assignee</strong> — one bar per person, plus an <strong>Unassigned</strong> row at the end. By default a task belongs to the first @mention in it; <strong>Who a task belongs to</strong> can also count every @mention.</li>
+      <li><strong>Pages</strong> (summary) — choose <strong>Pages to include</strong> (pages in this space, child pages of this page at all levels, pages in all spaces, or this page only). Set optional labels (comma separated, matching all or any), a <strong>Page status</strong> filter, a <strong>Page freshness</strong> filter (any time, last 30 or 90 days), <strong>Leave out pages</strong> by link or ID, whether to group by page or by assignee, and <strong>Pages to summarise</strong> (10, 15, 25 or 50; default 15). Pages with no tasks are hidden and the least-finished page comes first. When more pages match than the limit, it checks the most recently updated ones and says how many of them have tasks.</li>
+      <li><strong>Completed recently</strong> — tasks completed in the last 7 or 30 days on this page, child pages, this space or all spaces, with a chart by day, who completed them and the latest completions. It reads up to 50 pages and 1,000 completed tasks per load and says when either limit cuts the list short.</li>
     </ul>
+    <p><strong>Whose tasks</strong> can be set to <strong>Only my tasks</strong> on any view: each reader then sees only the tasks assigned to them, as identified by Confluence.</p>
 
     <h2>Status labels</h2>
     <p>Labels come from facts, not from a percentage threshold:</p>
@@ -46,7 +49,7 @@
       <li><strong>Overdue</strong> — at least one open task has a due date that has passed.</li>
       <li><strong>Done</strong> — every task is done.</li>
     </ul>
-    <p>A partly done list never rounds to 100% or 0%.</p>
+    <p>A partly done list never rounds to 100% or 0%. Open tasks due within the next 7 days are counted next to the overdue count.</p>
 
     <h2>Due dates and overdue</h2>
     <p>Add a date to a task with <code>//</code> in the editor. Confluence stores the date without a time, so a task due today is not overdue until the end of that day in <strong>your</strong> time zone. Two people in different time zones can briefly see a different overdue count around midnight.</p>
@@ -60,7 +63,8 @@
     <h2>Permissions and data</h2>
     <ul>
       <li>The app reads pages as the signed-in user, so people only see counts for pages they can read.</li>
-      <li>Scopes: <code>read:page:confluence</code>, <code>read:confluence-content.summary</code>, <code>search:confluence</code>.</li>
+      <li>Scopes: <code>read:page:confluence</code>, <code>read:confluence-content.summary</code>, <code>search:confluence</code>, <code>read:task:confluence</code>.</li>
+      <li>Completed recently uses <code>read:task:confluence</code>. A site admin approves the update that adds it; until then, that view shows a message and the other views keep working.</li>
       <li>Nothing is written or stored. Macro settings live in the Confluence macro configuration.</li>
     </ul>
 
@@ -68,8 +72,10 @@
     <ul>
       <li>Only native Confluence tasks are counted; checkboxes typed as text or inside other apps' macros are not.</li>
       <li>While editing a classic page, ticking a task does not move the bar until the page is published.</li>
-      <li>The summary view covers the current space and up to 50 pages.</li>
-      <li>The badge reflects the current page only, even on a page that holds a summary macro.</li>
+      <li>The summary covers up to 50 pages per macro; Completed recently reads up to 50 pages and 1,000 completed tasks per load.</li>
+      <li>An open-task list shows up to 50 tasks per bar; the counts next to the bar include every task.</li>
+      <li>The badge reflects the current page only, even on a page that holds a summary or Completed recently macro.</li>
+      <li>Completed recently relies on Confluence's task history; a task ticked a moment ago can take a short while to appear.</li>
     </ul>
 
     <h2>Troubleshooting</h2>
@@ -77,8 +83,10 @@
     <p>Select <strong>Refresh</strong>. On a classic page, publish your edit first. On a live doc, wait a few seconds and refresh again.</p>
     <h3>A task due today shows as overdue</h3>
     <p>This was fixed in version 2.2.0. Check that the app is up to date in <em>Manage apps</em>; if it still happens, contact support with your time zone and the page ID.</p>
+    <h3>Completed recently asks for permission</h3>
+    <p>Ask a site admin to approve the update for Task Progress in <em>Manage apps</em>. The other views do not depend on this permission.</p>
     <h3>The summary is missing pages</h3>
-    <p>Check the label spelling, the freshness filter and the page limit, and that you can read the missing pages.</p>
+    <p>Check <strong>Pages to include</strong> (this space, child pages, all spaces or this page only), the label spelling and match mode, the page status and freshness filters, <strong>Leave out pages</strong>, the page limit, and that you can read the missing pages.</p>
 
     <div class="links">
       <a class="button" href="support.html">Contact support</a>
