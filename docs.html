@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Quick help for Bordered Content Blocks for Confluence Cloud: Bordered content, timeline, rich-text panel and Panel Migrator." />
+  <meta name="description" content="Quick help for Bordered Content Blocks for Confluence Cloud: bordered content types, card grids, buttons, accordion panels, timeline, rich-text panel and Panel Migrator." />
   <title>Quick help — Bordered Content Blocks</title>
   <style>
     :root { --ink:#172b4d; --muted:#44546f; --line:#dfe1e6; --blue:#0c66e4; --bg:#f7f8fa; }
@@ -21,15 +21,15 @@
 </head>
 <body>
 <main>
-  <div class="meta">Bordered Content Blocks 2.5 · Help · updated 16 December 2026</div>
+  <div class="meta">Bordered Content Blocks 3.0 · Help · updated 21 December 2026</div>
   <h1>Quick help</h1>
-  <p>Free content blocks for Confluence Cloud: one <strong>Bordered content</strong> entry for six block types, a rich-text panel, and a page-level Panel Migrator.</p>
+  <p>Free content blocks for Confluence Cloud: one <strong>Bordered content</strong> entry for nine block types, a rich-text panel, an <strong>Expand all</strong> control for collapsible panels, and a page-level Panel Migrator.</p>
 
   <div class="card">
     <h2>Your first block</h2>
     <ol>
       <li>In a page, type <code>/Bordered</code> and choose <strong>Bordered content</strong>.</li>
-      <li>Pick a type: panel, card, navigation, facts, steps or timeline. The settings show only that type's fields.</li>
+      <li>Pick a type: panel, card grid, buttons, card, navigation, facts, page facts, steps or timeline. The settings show only that type's fields.</li>
       <li>Choose a tone, fill in the fields, save the macro, then publish the page.</li>
     </ol>
     <p>The panel type is edited in place and keeps its frame while you type.</p>
@@ -37,10 +37,13 @@
 
   <h2>Block types</h2>
   <ul>
-    <li><strong>Panel:</strong> a framed callout with a title, icon and tone.</li>
+    <li><strong>Panel:</strong> a framed callout with a title, icon and tone. <strong>Collapse</strong> can be always open, collapsible starting open, or collapsible starting closed. <strong>Title</strong> can be plain or a tinted title bar. Under <strong>Other panels</strong>, <em>Close when this opens</em> makes an accordion: opening one such panel closes the others on the page, which suits FAQ lists. A collapsible panel is always open while you edit the page.</li>
+    <li><strong>Card grid:</strong> 2, 3 or 4 cards side by side, each with an emoji, title, short description and an optional link or Confluence page. Write up to 12 cards yourself, or set <strong>Cards</strong> to <em>This page's child pages</em>: up to 24 child pages in page-tree order, each shown with its page status (for example In progress or Verified) in the colour set in Confluence. A child-page grid says so if some page statuses could not be read.</li>
+    <li><strong>Buttons:</strong> up to 6 link buttons in one row, each Primary, Default or Subtle, aligned left or centred, in two sizes.</li>
     <li><strong>Card:</strong> icon, title, short description and one link.</li>
-    <li><strong>Navigation:</strong> a list of quick links.</li>
-    <li><strong>Facts:</strong> owner, status, target date and other scannable facts. Page facts can read the page owner and last update from Confluence.</li>
+    <li><strong>Navigation:</strong> a list of quick links, filled by hand or with the Confluence page picker.</li>
+    <li><strong>Facts:</strong> owner, target date and other scannable facts you write yourself.</li>
+    <li><strong>Page facts:</strong> reads owner, space, last update and page status from Confluence.</li>
     <li><strong>Steps:</strong> rollout plans, runbooks and onboarding sequences.</li>
     <li><strong>Timeline:</strong> up to 20 dated milestones with a title, description and status.</li>
   </ul>
@@ -53,11 +56,22 @@
     <li>PDF and Word exports list each milestone with its date and the status you set. Statuses worked out from today's date are not exported, so an export never depends on the server's time zone.</li>
   </ul>
 
+  <h2>Expand all</h2>
+  <p>Insert <strong>Bordered expand all</strong> on a page with collapsible panels to get <strong>Expand all</strong> and <strong>Collapse all</strong> buttons. It controls every collapsible Bordered panel on the page, including panels inside Bordered content and Bordered panel (rich text). On live docs, collapsible panels start as saved and respond to Expand all and the accordion.</p>
+
   <h2>Rich-text panel</h2>
-  <p>Choose <strong>Bordered panel (rich text)</strong> when you need native tables, images and @mentions inside the panel. Confluence may hide the frame while you edit the native body, including on live docs; leave the body editor to see it again.</p>
+  <p>Choose <strong>Bordered panel (rich text)</strong> when you need native tables, images and @mentions inside the panel. It supports collapsible panels and the accordion option too. Confluence may hide the frame while you edit the native body, including on live docs; leave the body editor to see it again.</p>
 
   <h2>Migrate existing panels</h2>
   <p>Open <strong>Apps → Panel migrator</strong>, paste a page URL or ID, scan (read-only), review the native panels, then convert. Empty panels are skipped; conversion creates a page version and <strong>View page history</strong> lets you roll back.</p>
+
+  <h2>Permissions and data</h2>
+  <ul>
+    <li>The app reads pages and user names as the signed-in user, so people only see content they can read.</li>
+    <li>Scopes: <code>read:confluence-content.all</code>, <code>write:confluence-content</code>, <code>read:page:confluence</code>, <code>write:page:confluence</code>, <code>read:hierarchical-content:confluence</code>, <code>read:confluence-content.summary</code>, <code>read:user:confluence</code>, <code>read:space:confluence</code>.</li>
+    <li>Child-page cards need <code>read:hierarchical-content:confluence</code>; page statuses need <code>read:confluence-content.summary</code>; owner names need <code>read:user:confluence</code>; the space name needs <code>read:space:confluence</code>. A site admin approves the update that adds read-only scopes.</li>
+    <li>The app stores nothing; block settings live in the Confluence macro configuration. It runs on Atlassian and calls no external server.</li>
+  </ul>
 
   <h2>Older entries</h2>
   <p>Pages that use the earlier separate macros (Bordered card, metadata, steps, navigation and live edit panel) keep working and export correctly. Use <strong>Bordered content</strong> for new content.</p>
@@ -66,7 +80,8 @@
   <ul>
     <li>A synced callout (one source, many pages) is not included.</li>
     <li>The rich-text panel does not add a native-style full-width control; use a full-width page layout when full width is required.</li>
-    <li>PDF/Word exports approximate the panel border with a table.</li>
+    <li>A collapsible panel is always open while you edit the page. Opening a link to a closed panel does not expand it automatically.</li>
+    <li>PDF/Word exports approximate the panel border with a table. Written cards, card grids and buttons export as text; a child-page grid exports as “Child pages of this page”; buttons without a label or a valid http(s) link are left out of exports.</li>
     <li>Page facts on a page that has never been published say they appear after publishing.</li>
   </ul>
 
