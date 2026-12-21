@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Pulse — polls, ratings and RSVPs in Confluence</title>
-  <meta name="description" content="Page Pulse adds polls, 1–5 ratings and RSVPs to Confluence pages, with results on the page and a response count in the byline. Free for Confluence Cloud.">
+  <title>Pulse Poll — polls, sign-ups, NPS, surveys and quizzes in Confluence</title>
+  <meta name="description" content="Pulse Poll adds polls, ratings, RSVPs, idea boards, date polls, sign-up sheets, NPS, surveys and quizzes to Confluence pages, with results on the page and a response count in the byline. Free for Confluence Cloud.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,8 +23,8 @@
   <main>
     <section class="hero">
       <span class="eyebrow">Confluence Cloud · Free</span>
-      <h1>Polls, ratings, RSVPs and quizzes, right on the page.</h1>
-      <p class="lead">Ask a question where the work already lives. Page Pulse keeps the question, the responses and the results inside Confluence — no form link, no chat poll, no spreadsheet to chase.</p>
+      <h1>Polls, sign-ups, NPS, surveys and quizzes, right on the page.</h1>
+      <p class="lead">Ask a question where the work already lives. Pulse Poll keeps the question, the responses and the results inside Confluence — no form link, no chat poll, no spreadsheet to chase.</p>
     </section>
 
     <div class="grid">
@@ -41,13 +41,29 @@
         <p>Going, Maybe or Can't go, with an optional capacity. When the event is full, new “Going” responses are declined.</p>
       </article>
       <article class="card">
+        <h3>Sign-up</h3>
+        <p>Each slot has its own number of spots. People take one spot, move between slots or leave; a full slot cannot be taken.</p>
+      </article>
+      <article class="card">
+        <h3>NPS</h3>
+        <p>A 0–10 score with the Net Promoter Score, promoters, passives, detractors and the average. Can be anonymous.</p>
+      </article>
+      <article class="card">
+        <h3>Survey</h3>
+        <p>Up to 10 questions in one macro — one choice, several choices, 1–5 stars or a text answer — with results per question.</p>
+      </article>
+      <article class="card">
+        <h3>Ideas and dates</h3>
+        <p>An idea board where people add and vote for ideas, and a date poll with Yes / If need be / No and the best slots marked.</p>
+      </article>
+      <article class="card">
         <h3>Quiz</h3>
         <p>Short knowledge checks: 3–10 questions, a pass mark, instant scores with explanations, and a CSV of participant results.</p>
       </article>
     </div>
 
     <h2>What stays in Confluence</h2>
-    <p>Every mode supports one response per person, a change or remove action, optional name hiding and a CSV download. A byline item shows the total number of responses collected on the page, and a second byline shows quiz participants and passes, so owners can see participation without opening the macro.</p>
+    <p>Most modes support one response per person, a change or remove action, optional name hiding and a CSV download. Polls, ratings, NPS and surveys can be anonymous, so the app never stores who chose what. Page editors can clear a pulse's results with a second confirmation. A byline item shows the total number of responses collected on the page, and a second byline shows quiz participants and passes, so owners can see participation without opening the macro.</p>
 
     <div class="note">
       <p><strong>Runs on Atlassian.</strong> Responses and quiz attempts are stored in Forge KVS on your Atlassian site. The app does not call an external server, use runtime AI, or collect analytics or advertising identifiers.</p>
@@ -55,8 +71,8 @@
 
     <h2>How it works</h2>
     <ol>
-      <li>Open a Confluence page and insert <code>/Page Pulse</code> (or <code>/Pulse Poll Quiz</code> for a quiz).</li>
-      <li>Choose Poll, Rating or RSVP, write the question and set the options; for a quiz, add 3–10 questions and a pass mark.</li>
+      <li>Open a Confluence page and insert <code>/Pulse Poll</code> (or <code>/Pulse Poll Quiz</code> for a quiz).</li>
+      <li>Choose a mode — Poll, Rating, RSVP, Ideas, Dates, Sign-up, NPS or Survey — and set its options; for a quiz, add 3–10 questions and a pass mark.</li>
       <li>Save the macro, publish the page, and let people respond where they already are.</li>
     </ol>
 
@@ -67,7 +83,7 @@
   </main>
 
   <footer>
-    <p>Page Pulse is published by Ollie Guan, an independent developer.</p>
+    <p>Pulse Poll for Confluence is published by Ollie Guan, an independent developer.</p>
     <p>Contact: <a href="mailto:support@wingseed.dpdns.org">support@wingseed.dpdns.org</a></p>
   </footer>
 </body>
